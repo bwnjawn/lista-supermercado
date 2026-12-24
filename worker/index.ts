@@ -134,6 +134,10 @@ app.get('/api/f/:token/manifest.webmanifest', (c) => {
     start_url: `/f/${c.req.param('token')}`,
     scope: '/',
     display: 'standalone',
+    // Android (Chrome): si la app ya está abierta, el NFC la reutiliza en vez de abrir otra ventana.
+    launch_handler: { client_mode: ['navigate-existing', 'auto'] },
+    // Pide que los enlaces de la app se abran en la app instalada (Chrome lo aplica donde lo soporta).
+    handle_links: 'preferred',
     background_color: '#f6f7f9',
     theme_color: '#f6f7f9',
     icons: [
