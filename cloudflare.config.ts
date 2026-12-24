@@ -15,8 +15,8 @@ export default defineConfig({
 		env: {
 			DB: bindings.d1({
 				name: "lista-supermercado",
-				// Se reemplaza por el id real al crear la base en Cloudflare.
-				id: "00000000-0000-0000-0000-000000000000",
+				// Id de la base en Cloudflare (no es secreto). Mismo que en wrangler.jsonc.
+				id: "91a7cbdd-32fb-4d5c-9415-564e4e9b380c",
 			}),
 		},
 	},
