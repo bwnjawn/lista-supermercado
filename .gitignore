@@ -1,14 +1,19 @@
-node_modules
-dist
-.wrangler
-.dev.vars
+# Dependencias y compilación
+node_modules/
+dist/
 *.tsbuildinfo
 
+# Cloudflare: base de datos local y archivos generados
+.cloudflare/
+.wrangler/
+
+# Claves y variables locales
 .dev.vars*
 !.dev.vars.example
 .env*
 !.env.example
-.cloudflare/
 
-# Claude Code (local)
-.claude/settings.local.json
+# Configuración local del editor / Claude Code
+.claude/
+.vscode/
+.DS_Store

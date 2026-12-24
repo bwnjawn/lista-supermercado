@@ -1,0 +1,7 @@
+# Cabeceras para los archivos de la app (Cloudflare las aplica al publicar).
+# - El enlace secreto no se envía a otros sitios (Referrer-Policy).
+# - Los buscadores no indexan nada (X-Robots-Tag).
+/*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff

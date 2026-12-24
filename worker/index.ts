@@ -23,6 +23,14 @@ const MAX_HISTORIAL = 600;
 
 const app = new Hono<{ Bindings: Env; Variables: { familiaId: string; familiaNombre: string } }>();
 
+// La API tampoco se indexa ni filtra el enlace a otros sitios.
+app.use('/api/*', async (c, next) => {
+  await next();
+  c.header('Referrer-Policy', 'no-referrer');
+  c.header('X-Robots-Tag', 'noindex, nofollow');
+  c.header('Cache-Control', 'no-store');
+});
+
 // Todas las rutas de una familia validan su token secreto.
 app.use('/api/f/:token/*', async (c, next) => {
   const familia = await c.env.DB.prepare('SELECT id, nombre FROM familias WHERE token = ?')
